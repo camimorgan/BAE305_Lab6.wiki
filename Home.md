@@ -74,7 +74,6 @@ The resolution of the sensing system is one one-hundredth of a centimeter, which
 **Code 2**
 
 ```
-
 //the right motor will be controlled by the motor A pins on the motor driver
 const int AIN1 = 13;           //control pin 1 on the motor driver for the right motor
 const int AIN2 = 12;            //control pin 2 on the motor driver for the right motor
@@ -100,6 +99,11 @@ const int turnTime = 8;        //this is the number of milliseconds that it take
 String botDirection;           //the direction that the robot will drive in (this change which direction the two motors spin in)
 String Speed;               //the distance to travel in each direction
 
+const int trigPin = 6;
+const int echoPin = 7;
+
+  float duration, distance;
+
 /********************************************************************************/
 void setup()
 {
@@ -114,7 +118,11 @@ void setup()
   pinMode(BIN2, OUTPUT);
   pinMode(PWMB, OUTPUT);
 
-  Serial.begin(9600);           //begin serial communication with the computer
+  //Serial.begin(9600);           //begin serial communication with the computer
+
+  pinMode(trigPin, OUTPUT);
+  pinMode(echoPin, INPUT);
+  Serial.begin(9600);
 
   //prompt the user to enter a command
   Serial.println("Enter a direction followed by a speed.");
@@ -126,7 +134,19 @@ void setup()
 /********************************************************************************/
 void loop()
 {
-  if (true)
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(2);
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trigPin, LOW);
+
+  duration = pulseIn(echoPin, HIGH);
+  distance = (duration*.0343)/2;
+  Serial.print("Distance: ");
+  Serial.println(distance);
+  delay(100);
+
+  if (distance > 10)
   {                                                     //if the switch is in the ON position
     if (Serial.available() > 0)                         //if the user has sent a command to the RedBoard
     {
