@@ -38,7 +38,7 @@ Task:
 The resolution of the sensing system is one one-hundredth of a centimeter, which is a tenth of a millimeter. When box was at 4 cm system read 3.96 cm when box was moved away by 1 mm the system read 4.29cm.
 
 
-
+```
 
 //the right motor will be controlled by the motor A pins on the motor driver
 const int AIN1 = 13;           //control pin 1 on the motor driver for the right motor
@@ -195,7 +195,7 @@ void leftMotor(int motorSpeed)                        //function for driving the
 }
 
 
-
+```
 
 
 # Discussion
