@@ -18,6 +18,8 @@ notes: pictures of circuits that we made for the lab, and modified code, go in R
 
 Task: 
 
+we changed the wiring of one of the motors to make sure they will turn in the same direction. Before we did this, they were moving inversely from one another.
+
 unaltered code: Reference https://projecthub.arduino.cc/Isaac100/getting-started-with-the-hc-sr04-ultrasonic-sensor-7cabe1 , we used HC_SR04
 Arduino Uno provided code
 
@@ -36,6 +38,8 @@ The resolution of the sensing system is one one-hundredth of a centimeter, which
 # Discussion
 Part 2- Questions: What is the minimum speed number for the motors to move forward?
 Discussion Question 1:
+
+one of them started moving at 25, and the other started moving at 40.
 
 # Conclusion
 
