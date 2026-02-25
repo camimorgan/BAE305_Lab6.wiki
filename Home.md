@@ -8,7 +8,7 @@ Submitted March 9, 2026
 
 # Introduction
 
-notes: pictures of circuits and modified code go in Results
+notes: pictures of circuits that we made for the lab, and modified code, go in Results
 
 # Materials
 
