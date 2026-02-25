@@ -20,6 +20,8 @@ Task:
 
 we changed the wiring of one of the motors to make sure they will turn in the same direction. Before we did this, they were moving inversely from one another.
 
+we had to go to Tools, then Serial Monitor (within Arduino IDE) which allowed us to see the printed values and then provide user input for the last part.
+
 unaltered code: Reference https://projecthub.arduino.cc/Isaac100/getting-started-with-the-hc-sr04-ultrasonic-sensor-7cabe1 , we used HC_SR04
 Arduino Uno provided code
 
