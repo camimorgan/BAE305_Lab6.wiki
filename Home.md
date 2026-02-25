@@ -2,7 +2,7 @@
 
 # Lab 6 – Moving with Purpose: Sensing and Mobility
 
-By: Evie Hamilton and Cami Morgan
+By: Evie Hamilton, Cami Morgan, and Grace Benton
 
 Submitted March 9, 2026
 
