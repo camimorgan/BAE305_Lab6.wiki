@@ -8,7 +8,7 @@ Submitted March 9, 2026
 
 # Introduction
 
-notes: pictures of circuits that we made for the lab, and modified code, go in Results. Provided code goes in Methods. See proper notation for code in Lab 4 grade comments
+notes: pictures of circuits that we made for the lab, and modified code, go in Results. Provided code goes in Methods. See proper notation for code in Lab 4 grade comments. every line of code must be commented (explain its function/purpose).
 
 # Materials
 
