@@ -31,7 +31,7 @@ Tests:
 
 Task: 
 
-The resolution of the sensing system is one one hundredth of a centimeter, which is a tenth of a millimeter.
+The resolution of the sensing system is one one-hundredth of a centimeter, which is a tenth of a millimeter. When box was at 4 cm system read 3.96 cm when box was moved away by 1 mm the system read 4.29cm.
 
 # Discussion
 
