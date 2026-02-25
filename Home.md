@@ -18,6 +18,9 @@ notes: pictures of circuits that we made for the lab, and modified code, go in R
 
 Task: 
 
+unaltered code: Reference https://projecthub.arduino.cc/Isaac100/getting-started-with-the-hc-sr04-ultrasonic-sensor-7cabe1 , we used HC_SR04
+Arduino Uno provided code
+
 Assembly: 
 
 Tests: 
