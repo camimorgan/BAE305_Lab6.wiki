@@ -31,6 +31,8 @@ Tests:
 
 Task: 
 
+The resolution of the sensing system is one thousandth of a centimeter.
+
 # Discussion
 
 Discussion Question 1:
