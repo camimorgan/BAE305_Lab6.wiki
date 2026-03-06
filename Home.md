@@ -8,6 +8,8 @@ Submitted March 9, 2026
 
 # Introduction
 
+The purpose of this lab is to learn how to use an ultrasonic sensor, motor drivers, and make a code that can control the ultrasonic sensor and motor drivers individually and have the motors stop depending on a distance that the ultrasonic sensor reads. We also learned how to use an H bridge to run our motors. 
+
 notes: pictures of circuits that we made for the lab, and modified code, go in Results. Provided code goes in Methods. See proper notation for code in Lab 4 grade comments. every line of code must be commented (explain its function/purpose), show what it does to the circuit without restating what the code says, // is comment)
 
 # Materials
@@ -254,12 +256,14 @@ void leftMotor(int motorSpeed)                        //function for driving the
 
 
 # Discussion
-Part 2- Questions: What is the minimum speed number for the motors to move forward?
-Discussion Question 1:
 
-one of them started moving at 25, and the other started moving at 40.
+Using an ultrasonic sensor:
 
+After we set up our circuit and code and our ultrasonic sensor started reading distance values, at first glace, we thought the distances were going to be very precise because the values it was giving us were down to a thousandth of a centimeter. However, after moving an obstacle 1 mm in front of the sensor, we noticed that the sensor was definitely not very precise. One time we tried to move the obstacle a millimeter closer to the sensor, and the sensor gave us a slightly larger distance than the original location. 
 
+Moving the motors:
+
+After plugging in different speeds to try and identify the lowest number that would make the motors move forward, we noticed something interesting. One of our motors moved at a minimum speed of 25 while the other motor didn't move until we typed a speed of 40. I'm not completely sure why this happened. It may be because one of the motors had a better wire connection. Another thing we noticed when trying to code the directions for our motors to spin was that the way we wired the motors in the circuit can change which way the wheel turns when we tell the wheel to spin. When we first ran our code and told the motors to go forward, even though our "TheSpeed" as seen in code 2 was a positive value for both motors, one motor spun forward and one spun backward. We decided to just switch the order of the red and black wires of the motor going backwards in our circuit. However, we could have also added a negative sign to "TheSpeed" for the motor going backwards, and this would have fixed the issue as well. 
 
 # Conclusion
 
