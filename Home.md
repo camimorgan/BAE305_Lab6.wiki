@@ -15,10 +15,15 @@ notes: pictures of circuits that we made for the lab, and modified code, go in R
 # Materials
 
 • A Computer running Arduino IDE
+
 • SparkFun Inventor’s kit
+
 o RedBoard
+
 o Ultrasonic sensor
+
 o Two motors
+
 o Motor Driver
 
 # Methods
