@@ -16,15 +16,15 @@ notes: pictures of circuits that we made for the lab, and modified code, go in R
 
 • A Computer running Arduino IDE
 
-• SparkFun Inventor’s kit
+• A SparkFun Inventor’s kit
 
-o RedBoard
+• A RedBoard
 
-o Ultrasonic sensor
+• An ultrasonic sensor
 
-o Two motors
+• Two motors
 
-o Motor Driver
+• A motor driver
 
 # Methods
 
