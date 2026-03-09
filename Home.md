@@ -78,7 +78,7 @@ void loop() {
 
 
 ```
-Code 1 above was edited to set trigPin to 11 and echoPin to 12 to match our circuit. The measured distances were printed in the Arduino Serial Monitor and compared with those measured with a ruler. The sensing system detected distance changes at a tenth of a millimeter, although the readings were not perfectly consistent. When the obstacle was placed at 4 cm from the sensor, the system measured approximately 3.96 cm. When the obstacle was moved 1 mm farther away, the system measured 4.29 cm. As recorded in Table 1. This showed that while the sensor provides readings with high numerical resolution, the actual measurement precision fluctuates slightly.
+The provided code was edited to set trigPin to 11 and echoPin to 12 to match our circuit, shown in Code 1 above. The measured distances were printed in the Arduino Serial Monitor and compared with those measured with a ruler. The sensing system detected distance changes at a tenth of a millimeter, although the readings were not perfectly consistent. When the obstacle was placed at 4 cm from the sensor, the system measured approximately 3.96 cm. When the obstacle was moved 1 mm farther away, the system measured 4.29 cm. As recorded in Table 1. This showed that while the sensor provides readings with high numerical resolution, the actual measurement precision fluctuates slightly.
 
 Table 1: Part 1 Distance Measurement. 
 Actual Distance | Measured Distance
