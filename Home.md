@@ -30,12 +30,29 @@ notes: pictures of circuits that we made for the lab, and modified code, go in R
 
 Task: 
 
+
+- Ultrasonic sensor to read distance
+- Move motors 3 different speeds
+
+
+• Understand the use of the Motor Driver and program an algorithm to control the
+movement of two motors.
+• Develop a program to prevent your robot from colliding with an object in front of it.
+
+
+
+Assembly: 
+
+Tests: 
+
 we changed the wiring of one of the motors to make sure they will turn in the same direction. Before we did this, they were moving inversely from one another.
 
 we had to go to Tools, then Serial Monitor (within Arduino IDE) which allowed us to see the printed values and then provide user input for the last part.
 
 unaltered code: Reference https://projecthub.arduino.cc/Isaac100/getting-started-with-the-hc-sr04-ultrasonic-sensor-7cabe1 , we used HC_SR04
 Arduino Uno provided code
+
+Task:
 
 Assembly: 
 
