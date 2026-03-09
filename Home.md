@@ -108,7 +108,7 @@ These measurements indicate that the ultrasonic sensor resolution is one one-hun
 
 **Part2**
 
-The motors were connected to the TB6612FNG motor driver and controlled using Arduino code through serial commands entered in the Arduino Serial Monitor. The system allowed the user to control the robot's direction and speed by typing commands. Three speed levels were implemented based on the user-entered PWM values, as recorded in Table 2 below. The robot successfully responded to commands for, forward movement, backward movement, turning right, turning left, and stopping.
+The motors were connected to the TB6612FNG motor driver and controlled using Arduino code through serial commands entered in the Arduino Serial Monitor. The fully assembled circuit is shown in Figure **?** below. The system allowed the user to control the robot's direction and speed by typing commands. Three speed levels were implemented based on the user-entered PWM values, as recorded in Table 2 below. The robot successfully responded to commands for forward movement, backward movement, turning right, turning left, and stopping.
 
 Table 2: Part 2 Motor Speed Values
 Speed Setting | PWM Value | Result
