@@ -45,7 +45,8 @@ Tests:
 
 # Results
 
-write results here
+**Part 1**
+The ultrasonic sensor was successfully connected to the RedBoard and programmed to measure the distance to an object using the HC-SR04 sensor. The fully assembled circuit for part 1 is shown in Figure **?** below.
 
 **Code 1**
 
@@ -77,11 +78,15 @@ void loop() {
 
 
 ```
+Code 1 above was edited to set trigPin to 11 and echoPin to 12 to match our circuit. The measured distances were printed in the Arduino Serial Monitor and compared with those measured with a ruler. The sensing system detected distance changes at a tenth of a millimeter, although the readings were not perfectly consistent. When the obstacle was placed at 4 cm from the sensor, the system measured approximately 3.96 cm. When the obstacle was moved 1 mm farther away, the system measured 4.29 cm. As recorded in Table 1. This showed that while the sensor provides readings with high numerical resolution, the actual measurement precision fluctuates slightly.
 
-Task: 
+Table 1: Part 1 Distance Measurement. 
+Actual Distance | Measured Distance
+-- | --
+4.0 cm | 3.96 cm
+4.1 cm | 4.29 cm
 
-The resolution of the sensing system is one one-hundredth of a centimeter, which is a tenth of a millimeter. When box was at 4 cm system read 3.96 cm when box was moved away by 1 mm the system read 4.29cm.
-
+These measurements indicate that the ultrasonic sensor resolution is one one-hundredth of a centimeter.
 
 **Code 2**
 
