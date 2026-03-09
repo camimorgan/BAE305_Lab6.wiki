@@ -18,16 +18,15 @@ The purpose of this lab is to learn how to use an ultrasonic sensor that reads d
 
 - A RedBoard
 
-• An ultrasonic sensor
+- An ultrasonic sensor
 
-• Two motors
+- Two motors
 
-• A motor driver
+- A motor driver
 
 # Methods
 
-Task: 
-
+Task: Using an ultrasonic sensor
 
 - Ultrasonic sensor to read distance
 - Move motors 3 different speeds
@@ -50,7 +49,9 @@ we had to go to Tools, then Serial Monitor (within Arduino IDE) which allowed us
 unaltered code: Reference https://projecthub.arduino.cc/Isaac100/getting-started-with-the-hc-sr04-ultrasonic-sensor-7cabe1 , we used HC_SR04
 Arduino Uno provided code
 
-Task:
+
+
+Task: Moving the motors
 
 Assembly: 
 
@@ -60,7 +61,7 @@ Tests:
 
 # Results
 
-**Part 1**
+Task: Using an ultrasonic sensor
 
 The ultrasonic sensor was successfully connected to the RedBoard and programmed to measure the distance to an object using the HC-SR04 sensor. The fully assembled circuit for part 1 is shown in Figure **?** below.
 
@@ -292,6 +293,9 @@ void leftMotor(int motorSpeed)                        //function for driving the
 
 
 ```
+
+Task: Moving the motors
+
 The provided code was changed to allow our motors to run off of the three speed levels as shown in Code 2. The system allowed the user to control the robot's direction and speed by typing commands. Three speed levels were implemented based on the user-entered PWM values, as recorded in Table 2 below. The robot successfully responded to commands for forward movement, backward movement, turning right, turning left, and stopping.
 
 Table 2: Part 2 Motor Speed Values
