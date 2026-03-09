@@ -155,10 +155,10 @@ const int turnTime = 8;        //this is the number of milliseconds that it take
 String botDirection;           //the direction that the robot will drive in (this change which direction the two motors spin in)
 String Speed;                  //the distance to travel in each direction
 
-const int trigPin = 6;
-const int echoPin = 7;
+const int trigPin = 6;         //define the Arduino pin connected to the ultrasonic sensor trigger pin
+const int echoPin = 7;         //define the Arduino pin connected to the ultrasonic sensor echo pin
 
-  float duration, distance;
+float duration, distance;      //variables used to store the echo travel time and calculated distance
 
 /********************************************************************************/
 void setup()
@@ -166,101 +166,86 @@ void setup()
   pinMode(switchPin, INPUT_PULLUP);   //set this as a pullup to sense whether the switch is flipped
 
   //set the motor control pins as outputs
-  pinMode(AIN1, OUTPUT);
-  pinMode(AIN2, OUTPUT);
-  pinMode(PWMA, OUTPUT);
+  pinMode(AIN1, OUTPUT);              //set right motor control pin 1 as an output
+  pinMode(AIN2, OUTPUT);              //set right motor control pin 2 as an output
+  pinMode(PWMA, OUTPUT);              //set right motor speed control pin as an output
 
-  pinMode(BIN1, OUTPUT);
-  pinMode(BIN2, OUTPUT);
-  pinMode(PWMB, OUTPUT);
+  pinMode(BIN1, OUTPUT);              //set left motor control pin 1 as an output
+  pinMode(BIN2, OUTPUT);              //set left motor control pin 2 as an output
+  pinMode(PWMB, OUTPUT);              //set left motor speed control pin as an output
 
   //Serial.begin(9600);           //begin serial communication with the computer
 
-  pinMode(trigPin, OUTPUT);
-  pinMode(echoPin, INPUT);
-  Serial.begin(9600);
+  pinMode(trigPin, OUTPUT);           //set the ultrasonic trigger pin as an output to send sound pulses
+  pinMode(echoPin, INPUT);            //set the ultrasonic echo pin as an input to receive returning signal
+  Serial.begin(9600);                 //start serial communication at 9600 baud for displaying data in the Serial Monitor
 
   //prompt the user to enter a command
-  Serial.println("Enter a direction followed by a speed.");
-  Serial.println("f = forward, b = backward, r = turn right, l = turn left, s = stop");
-  Serial.println("Example command: f 200");
-  Serial.println("speed options: for slow speed enter 85, for medium speed enter 170, for fast speed enter 255, for stop enter 0");
+  Serial.println("Enter a direction followed by a speed.");  //display instructions to the user in the Serial Monitor
+  Serial.println("f = forward, b = backward, r = turn right, l = turn left, s = stop"); //show valid direction commands
+  Serial.println("Example command: f 200"); //give an example command format
+  Serial.println("speed options: for slow speed enter 85, for medium speed enter 170, for fast speed enter 255, for stop enter 0"); //explain available speed values
 }
 
 /********************************************************************************/
 void loop()
 {
-  digitalWrite(trigPin, LOW);
-  delayMicroseconds(2);
-  digitalWrite(trigPin, HIGH);
-  delayMicroseconds(10);
-  digitalWrite(trigPin, LOW);
+  digitalWrite(trigPin, LOW);         //ensure the trigger pin starts LOW before sending a pulse
+  delayMicroseconds(2);               //wait 2 microseconds to stabilize the signal
+  digitalWrite(trigPin, HIGH);        //send a HIGH signal to the trigger pin to start the ultrasonic pulse
+  delayMicroseconds(10);              //keep the trigger signal HIGH for 10 microseconds so the sensor emits sound
+  digitalWrite(trigPin, LOW);         //set trigger pin LOW to finish the pulse
 
-  duration = pulseIn(echoPin, HIGH);
-  distance = (duration*.0343)/2;
-  Serial.print("Distance: ");
-  Serial.println(distance);
-  delay(100);
+  duration = pulseIn(echoPin, HIGH);  //measure how long the echo pin stays HIGH (time for sound to travel to object and back)
+  distance = (duration*.0343)/2;      //convert travel time into distance using the speed of sound (cm/µs) and divide by 2
+  Serial.print("Distance: ");         //print label text to the Serial Monitor
+  Serial.println(distance);           //print the calculated distance value in centimeters
+  delay(100);                         //wait 100 milliseconds before taking another measurement
 
-  if (distance > 10)
-  {                                                     //if the switch is in the ON position
-    if (Serial.available() > 0)                         //if the user has sent a command to the RedBoard
+  if (distance > 10)                  //check if the detected object is farther than 10 cm away
+  {                                   //if the object is far enough, allow the robot to move
+    if (Serial.available() > 0)       //check if the user has sent a command through the Serial Monitor
     {
-      botDirection = Serial.readStringUntil(' ');       //read the characters in the command until you reach the first space
-      Speed = Serial.readStringUntil(' ');           //read the characters in the command until you reach the second space
-      int TheSpeed = Speed.toInt();                   //changes TheSpeed from a string to an integer 
+      botDirection = Serial.readStringUntil(' ');       //read the direction command until the first space
+      Speed = Serial.readStringUntil(' ');              //read the speed value until the next space
+      int TheSpeed = Speed.toInt();                     //convert the speed from a string into an integer value
 
       //print the command that was just received in the serial monitor
-      Serial.print(botDirection);
-      Serial.print(" ");
-      Serial.println(Speed.toInt());
+      Serial.print(botDirection);       //print the direction command that was entered
+      Serial.print(" ");                //print a space between direction and speed
+      Serial.println(Speed.toInt());    //print the numeric speed value
 
       if (botDirection == "f")                         //if the entered direction is forward
       {
-        rightMotor(TheSpeed);                                //drive the right wheel forward
-        leftMotor(TheSpeed);                                 //drive the left wheel forward
-        //delay(driveTime * distance.toInt());            //drive the motors long enough travel the entered distance
-        //rightMotor(0);                                  //turn the right motor off
-        //leftMotor(0);                                   //turn the left motor off
+        rightMotor(TheSpeed);                          //run the right motor forward at the selected speed
+        leftMotor(TheSpeed);                           //run the left motor forward at the selected speed
       }
       else if (botDirection == "b")                    //if the entered direction is backward
       {
-        rightMotor(-TheSpeed);                               //drive the right wheel forward
-        leftMotor(-TheSpeed);                                //drive the left wheel forward
-        //delay(driveTime * distance.toInt());            //drive the motors long enough travel the entered distance
-        //rightMotor(0);                                  //turn the right motor off
-        //leftMotor(0);                                   //turn the left motor off
+        rightMotor(-TheSpeed);                         //run the right motor backward
+        leftMotor(-TheSpeed);                          //run the left motor backward
       }
       else if (botDirection == "r")                     //if the entered direction is right
       {
-        rightMotor(-TheSpeed);                               //drive the right wheel forward
-        leftMotor(TheSpeed);                                 //drive the left wheel forward
-       // delay(turnTime * distance.toInt());             //drive the motors long enough turn the entered distance
-        //rightMotor(0);                                  //turn the right motor off
-        //leftMotor(0);                                   //turn the left motor off
+        rightMotor(-TheSpeed);                          //run the right motor backward
+        leftMotor(TheSpeed);                            //run the left motor forward to rotate the robot right
       }
       else if (botDirection == "l")                   //if the entered direction is left
       {
-        rightMotor(TheSpeed);                                //drive the right wheel forward
-        leftMotor(-TheSpeed);                                //drive the left wheel forward
-        //delay(turnTime * distance.toInt());             //drive the motors long enough turn the entered distance
-        //rightMotor(0);                                  //turn the right motor off
-        //leftMotor(0);                                   //turn the left motor off
+        rightMotor(TheSpeed);                          //run the right motor forward
+        leftMotor(-TheSpeed);                          //run the left motor backward to rotate the robot left
       }
-      else if (botDirection == "s")                     //if the entered direction is right
+      else if (botDirection == "s")                     //if the entered direction is stop
       {
-        rightMotor(0);                               //drive the right wheel forward
-        leftMotor(0);                                 //drive the left wheel forward
-       // delay(turnTime * distance.toInt());             //drive the motors long enough turn the entered distance
-        //rightMotor(0);                                  //turn the right motor off
-        //leftMotor(0);                                   //turn the left motor off
+        rightMotor(0);                                  //stop the right motor
+        leftMotor(0);                                   //stop the left motor
       }
     }
   }
   else
   {
-    rightMotor(0);                                  //turn the right motor off
-    leftMotor(0);                                   //turn the left motor off
+    rightMotor(0);                                  //stop the right motor if an object is too close
+    leftMotor(0);                                   //stop the left motor if an object is too close
   }
 }
 /********************************************************************************/
@@ -281,7 +266,7 @@ void rightMotor(int motorSpeed)                       //function for driving the
     digitalWrite(AIN1, LOW);                          //set pin 1 to low
     digitalWrite(AIN2, LOW);                          //set pin 2 to low
   }
-  analogWrite(PWMA, abs(motorSpeed));                 //now that the motor direction is set, drive it at the entered speed
+  analogWrite(PWMA, abs(motorSpeed));                 //apply PWM signal to control right motor speed based on absolute value
 }
 
 /********************************************************************************/
@@ -302,10 +287,8 @@ void leftMotor(int motorSpeed)                        //function for driving the
     digitalWrite(BIN1, LOW);                          //set pin 1 to low
     digitalWrite(BIN2, LOW);                          //set pin 2 to low
   }
-  analogWrite(PWMB, abs(motorSpeed));                 //now that the motor direction is set, drive it at the entered speed
+  analogWrite(PWMB, abs(motorSpeed));                 //apply PWM signal to control left motor speed based on absolute value
 }
-
-
 ```
 
 The provided code was changed to allow our motors to run off of the three speed levels as shown in Code 2. The system allowed the user to control the robot's direction and speed by typing commands. Three speed levels were implemented based on the user-entered PWM values, as recorded in Table 2 below. The robot successfully responded to commands for forward movement, backward movement, turning right, turning left, and stopping.
