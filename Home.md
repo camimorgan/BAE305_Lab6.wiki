@@ -26,28 +26,17 @@ The purpose of this lab is to learn how to use an ultrasonic sensor that reads d
 
 # Methods
 
-Task: Using an ultrasonic sensor
+Task 1: Using an ultrasonic sensor
 
-Assembly: We built the first circuit in the laboratory manual (Figure 2 in the lab manual). This circuit includes the ultrasonic sensor. We also used the code provided in the lab manual: we used HC_SR04 for Arduino Uno. https://projecthub.arduino.cc/Isaac100/getting-started-with-the-hc-sr04-ultrasonic-sensor-7cabe1
+Assembly: We built the first circuit in the laboratory manual (Figure 2 in the lab manual). This circuit includes the ultrasonic sensor. We also used the code provided in the lab manual under part 1: we used HC_SR04 for Arduino Uno. https://projecthub.arduino.cc/Isaac100/getting-started-with-the-hc-sr04-ultrasonic-sensor-7cabe1
 
-Tests: 
+Tests: After building the circuit, we opened the provided code and altered the pin numbers to match our circuit setup. Then, we used a ruler to determine the resolution of the sensing system and determine the precision of the sensor when we moved an object one millimeter closer or farther to the sensor. We used a Serial Monitor (within Arduino IDE) which allowed us to see the printed values for the object's distance from the sensor.
 
-we changed the wiring of one of the motors to make sure they will turn in the same direction. Before we did this, they were moving inversely from one another.
+Task 2: Moving the motors
 
-we had to go to Tools, then Serial Monitor (within Arduino IDE) which allowed us to see the printed values and then provide user input for the last part.
+Assembly: We built the second circuit in the laboratory manual (Figure 3 in the lab manual), without including the sliding switch circuit. This circuit includes two motors. We also used the code provided in the lab manual under part 2: zwe used the code titled SparkFun Inventor’s Kit Circuit 5B - Remote Control Robot. https://learn.sparkfun.com/tutorials/sparkfun-inventors-kit-experiment-guide---v40/circuit-5b-remote-controlled-robot After completing the task of getting the motors to turn at 3 different speeds and to move left, right, forward, or backward, we added the ultrasonic sensor to our circuit and combined the code used in task 1 to instruct the motors to stop spinning once there is an object no 10cm (or less) away from the sensor.  
 
-unaltered code: Reference https://projecthub.arduino.cc/Isaac100/getting-started-with-the-hc-sr04-ultrasonic-sensor-7cabe1 , we used HC_SR04
-Arduino Uno provided code
-
-
-
-Task: Moving the motors
-
-Assembly: 
-
-Tests: 
-
-
+Tests: After building the circuit, we opened up the provided code and used trial and error to figure out different values to use for our slow, medium, and fast speeds. Next, we initialized a variable called TheSpeed within our loop, which changed the Speed variable from a string to an integer. The Speed variable represents the numer the user typed in for their desired speed, after typing in a letter to represent the direction of the motors they desired. This allowed the user to type in any number value for the motor speed, instead of choosing between one of three speed variables. Though we had values chosen for our slow, medium, and fast speeds, this gave us more freedom when troubleshooting our code. When testing the left, right, forward, and backward functions for the circuit, we needed to switch the wiring of one of the motors to make sure they were moving cirrectly (as opposed to changing the - and + values within the code). Next, we added an s variable option for the user to choose from with the direction, or rather function, of the motor they desired. This "s" represents stop. In addition, we combined code from task 1 with this code to power the ultrasonic sensor, commenting out the lines telling the code to continuously output the distance measured by the sensor. We added additional code to tell the motors to stop moving when an object was sensed to be 10cm or less away from the ultrasonic sensor once we added it back into the circuit. 
 
 # Results
 
@@ -97,11 +86,11 @@ Actual Distance | Measured Distance
 
 These measurements indicate that the ultrasonic sensor resolution is one one-hundredth of a centimeter.
 
-**Part2**
+Task 2: Moving the motors
 
 The motors were connected to the TB6612FNG motor driver and controlled using Arduino code through serial commands entered in the Arduino Serial Monitor. The fully assembled circuit is shown in Figure **?** below. 
 
-**Insert Figure of Cricut 2** 
+**Insert Figure of Circuit 2** 
 
 **Code 2**
 
@@ -129,7 +118,7 @@ const int turnTime = 8;        //this is the number of milliseconds that it take
                                //You can change the driveTime and turnTime to make them more accurate
 
 String botDirection;           //the direction that the robot will drive in (this change which direction the two motors spin in)
-String Speed;               //the distance to travel in each direction
+String Speed;                  //the distance to travel in each direction
 
 const int trigPin = 6;
 const int echoPin = 7;
@@ -284,8 +273,6 @@ void leftMotor(int motorSpeed)                        //function for driving the
 
 ```
 
-Task: Moving the motors
-
 The provided code was changed to allow our motors to run off of the three speed levels as shown in Code 2. The system allowed the user to control the robot's direction and speed by typing commands. Three speed levels were implemented based on the user-entered PWM values, as recorded in Table 2 below. The robot successfully responded to commands for forward movement, backward movement, turning right, turning left, and stopping.
 
 Table 2: Part 2 Motor Speed Values
@@ -299,11 +286,11 @@ During testing, the minimum speed required for the motors to begin moving was di
 
 # Discussion
 
-Using an ultrasonic sensor:
+Task 1: Using an ultrasonic sensor
 
 After we set up our circuit and code and our ultrasonic sensor started reading distance values, at first glace, we thought the distances were going to be very precise because the values it was giving us were down to a thousandth of a centimeter. However, after moving an obstacle 1 mm in front of the sensor, we noticed that the sensor was definitely not very precise. One time we tried to move the obstacle a millimeter closer to the sensor, and the sensor gave us a slightly larger distance than the original location. 
 
-Moving the motors:
+Task 2: Moving the motors
 
 After plugging in different speeds to try and identify the lowest number that would make the motors move forward, we noticed something interesting. One of our motors moved at a minimum speed of 25 while the other motor didn't move until we typed a speed of 40. I'm not completely sure why this happened. It may be because one of the motors had a better wire connection. Another thing we noticed when trying to code the directions for our motors to spin, was that the way we wired the motors in the circuit can change which way the wheel turns when we tell the wheel to spin. When we first ran our code and told the motors to go forward, even though our "TheSpeed" as seen in code 2 was a positive value for both motors, one motor spun forward and one spun backward. We decided to just switch the order of the red and black wires of the motor going backwards in our circuit. However, we could have also added a negative sign to "TheSpeed" for the motor going backwards, and this would have fixed the issue as well. 
 
