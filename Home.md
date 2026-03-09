@@ -28,17 +28,7 @@ The purpose of this lab is to learn how to use an ultrasonic sensor that reads d
 
 Task: Using an ultrasonic sensor
 
-- Ultrasonic sensor to read distance
-- Move motors 3 different speeds
-
-
-• Understand the use of the Motor Driver and program an algorithm to control the
-movement of two motors.
-• Develop a program to prevent your robot from colliding with an object in front of it.
-
-
-
-Assembly: 
+Assembly: We built the first circuit in the laboratory manual (Figure 2 in the lab manual). This circuit includes the ultrasonic sensor. We also used the code provided in the lab manual: we used HC_SR04 for Arduino Uno. https://projecthub.arduino.cc/Isaac100/getting-started-with-the-hc-sr04-ultrasonic-sensor-7cabe1
 
 Tests: 
 
