@@ -50,32 +50,64 @@ Figure 1: Task 1 Assembled Circuit 1
 **Code 1**
 
 ```
+// Define the Arduino pin connected to the ultrasonic sensor's trigger pin
 const int trigPin = 11;
+
+// Define the Arduino pin connected to the ultrasonic sensor's echo pin
 const int echoPin = 12;
 
+// Create variables to store the pulse duration and calculated distance
 float duration, distance;
 
 void setup() {
+
+  // Set the trigger pin as an OUTPUT so the Arduino can send a signal to the sensor
   pinMode(trigPin, OUTPUT);
+
+  // Set the echo pin as an INPUT so the Arduino can receive the returning signal
   pinMode(echoPin, INPUT);
+
+  // Start serial communication between the Arduino and computer at 9600 baud
+  // This allows distance data to be displayed in the Serial Monitor
   Serial.begin(9600);
 }
 
 void loop() {
-  digitalWrite(trigPin, LOW);
-  delayMicroseconds(2);
-  digitalWrite(trigPin, HIGH);
-  delayMicroseconds(10);
+
+  // Ensure the trigger pin starts LOW to produce a clean signal
   digitalWrite(trigPin, LOW);
 
+  // Wait 2 microseconds to stabilize the signal
+  delayMicroseconds(2);
+
+  // Send a HIGH signal to the trigger pin to start the ultrasonic pulse
+  digitalWrite(trigPin, HIGH);
+
+  // Keep the trigger signal HIGH for 10 microseconds
+  // This tells the ultrasonic sensor to emit a sound wave
+  delayMicroseconds(10);
+
+  // Set the trigger pin back to LOW to end the pulse
+  digitalWrite(trigPin, LOW);
+
+  // Measure the time (in microseconds) it takes for the echo pin to go HIGH
+  // This represents the time for the sound wave to travel to the object and back
   duration = pulseIn(echoPin, HIGH);
-  distance = (duration*.0343)/2;
+
+  // Convert the travel time into distance
+  // 0.0343 cm/µs is the speed of sound in air
+  // Divide by 2 because the sound travels to the object and back
+  distance = (duration * 0.0343) / 2;
+
+  // Print the text "Distance: " to the Serial Monitor
   Serial.print("Distance: ");
+
+  // Print the calculated distance value in centimeters
   Serial.println(distance);
+
+  // Wait 100 milliseconds before repeating the measurement
   delay(100);
 }
-
-
 ```
 The provided code was edited to set trigPin to 11 and echoPin to 12 to match our circuit, shown in Code 1 above. The measured distances were printed in the Arduino Serial Monitor and compared with those measured with a ruler. The sensing system detected distance changes at a tenth of a millimeter, although the readings were not perfectly consistent. When the obstacle was placed at 4 cm from the sensor, the system measured approximately 3.96 cm. When the obstacle was moved 1 mm farther away, the system measured 4.29 cm. As recorded in Table 1. This showed that while the sensor provides readings with high numerical resolution, the actual measurement precision fluctuates slightly.
 
