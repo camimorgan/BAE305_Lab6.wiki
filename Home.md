@@ -44,8 +44,8 @@ Task: 1 Using an ultrasonic sensor
 
 The ultrasonic sensor was successfully connected to the RedBoard and programmed to measure the distance to an object using the HC-SR04 sensor. The fully assembled circuit for part 1 is shown in Figure 1 below.
 
-Figure 1: Task 1 Assembled Circuit 1
 <img width="1054" height="1221" alt="image" src="https://github.com/user-attachments/assets/9b2de87b-8759-4a7e-9fab-34bbd3ea692d" />
+_Figure 1: Task 1 Assembled Circuit 1_
 
 **Code 1**
 
@@ -123,9 +123,8 @@ Task 2: Moving the motors
 
 The motors were connected to the TB6612FNG motor driver and controlled using Arduino code through serial commands entered in the Arduino Serial Monitor. The fully assembled circuit is shown in Figure 2 below. 
 
-Figure 2: Task 2 Assembled Circuit 2 
 <img width="1114" height="717" alt="image" src="https://github.com/user-attachments/assets/b076bf0b-6831-4f9a-8467-ac1e893e0d9d" />
-
+_Figure 2: Task 2 Assembled Circuit 2_
 
 **Code 2**
 
