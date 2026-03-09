@@ -126,7 +126,9 @@ Task 2: Moving the motors
 The motors were connected to the TB6612FNG motor driver and controlled using Arduino code through serial commands entered in the Arduino Serial Monitor. The fully assembled circuit is shown in Figure 2 below. 
 
 <img width="1114" height="717" alt="image" src="https://github.com/user-attachments/assets/b076bf0b-6831-4f9a-8467-ac1e893e0d9d" />
+
 _Figure 2: Task 2 Assembled Circuit 2_
+
 
 **Code 2**
 
