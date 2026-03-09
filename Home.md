@@ -10,15 +10,13 @@ Submitted March 9, 2026
 
 The purpose of this lab is to learn how to use an ultrasonic sensor that reads distances, motor drivers, and make a code that can control the ultrasonic sensor and motor drivers individually and have the motors stop depending on a distance that the ultrasonic sensor reads. We also learned how to use an H bridge to run our motors. We were able to get all of our codes to run successfully and demonstrate to our professor that our robot like car met all the criteria, which was that it could move forward, backward, left, right, or stop when the user typed in the proper command, move at varying speeds depending on the user's input, and the motors stopped when an object was 10cm or less in front of the car. 
 
-notes: pictures of circuits that we made for the lab, and modified code, go in Results. Provided code goes in Methods. See proper notation for code in Lab 4 grade comments. every line of code must be commented (explain its function/purpose), show what it does to the circuit without restating what the code says, // is comment)
-
 # Materials
 
-• A Computer running Arduino IDE
+- A Computer running Arduino IDE
 
-• A SparkFun Inventor’s kit
+- A SparkFun Inventor’s kit
 
-• A RedBoard
+- A RedBoard
 
 • An ultrasonic sensor
 
