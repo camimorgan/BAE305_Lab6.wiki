@@ -278,14 +278,14 @@ void leftMotor(int motorSpeed)                        //function for driving the
 
 The provided code was changed to allow our motors to run off of the three speed levels as shown in Code 2. The system allowed the user to control the robot's direction and speed by typing commands. Three speed levels were implemented based on the user-entered PWM values, as recorded in Table 2 below. The robot successfully responded to commands for forward movement, backward movement, turning right, turning left, and stopping.
 
-Table 2: Part 2 Motor Speed Values
+Table 2: Task 2 Motor Speed Values
 Speed Setting | PWM Value | Result
 -- | -- | --
 Slow | 85 | Motors moved slowly
 Medium | 170 | Moderate movement
 Fast | 255 | Maximum motor speed
 
-During testing, the minimum speed required for the motors to begin moving was different for each motor. One motor began moving at a speed value of approximately 25, while the other motor required a speed value closer to 40 before it would rotate.
+During testing, the minimum speed required for the motors to begin moving was different for each motor. One motor began moving at a speed value of approximately 25, while the other motor required a speed value closer to 40 before it would rotate. The ultrasonic sensor code was integrated with the motor control program to prevent collisions. The system continuously monitored the distance in front of the robot. When the measured distance was greater than 10 cm, the motors responded normally to user commands. When the sensor detected an object 10 cm or closer, the motors automatically stopped regardless of user input. In testing the car demonstrated that the collision-avoidance feature worked successfully.
 
 # Discussion
 
