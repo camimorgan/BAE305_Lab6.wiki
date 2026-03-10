@@ -40,7 +40,7 @@ Tests: After building the circuit, we opened up the provided code and used trial
 
 # Results
 
-Task: 1 Using an ultrasonic sensor
+Task 1: Using an ultrasonic sensor
 
 The ultrasonic sensor was successfully connected to the RedBoard and programmed to measure the distance to an object using the HC-SR04 sensor. The fully assembled circuit for part 1 is shown in Figure 1 below.
 
